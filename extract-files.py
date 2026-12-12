@@ -81,13 +81,16 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libsnapdragoncolor-manager.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    'odm/etc/init/vendor.oplus.hardware.biometrics.face@1.0-service.rc': blob_fixup()
+        .regex_replace(
+            r'(group system input\n)(?![ \t]*task_profiles\b)',
+            r'\1    task_profiles ProcessCapacityHigh MaxPerformance\n',
+        ),
     'vendor/etc/libnfc-nci.conf': blob_fixup()
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
     'vendor/etc/libnfc-nxp.conf': blob_fixup()
         .regex_replace('(NXPLOG_.*_LOGLEVEL)=0x03', '\\1=0x02')
         .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
-    'odm/etc/init/vendor.oplus.hardware.biometrics.face@1.0-service.rc': blob_fixup()
-        .regex_replace(r'(group system input\n)', r'\1    task_profiles ProcessCapacityHigh MaxPerformance\n'),
     'vendor/lib64/libcamera2ndk_vendor.so': blob_fixup()
         .replace_needed('android.frameworks.cameraservice.device-V1-ndk.so', 'android.frameworks.cameraservice.device-V3-ndk.so')
         .replace_needed('android.frameworks.cameraservice.service-V1-ndk.so', 'android.frameworks.cameraservice.service-V3-ndk.so'),
