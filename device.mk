@@ -29,6 +29,10 @@ PRODUCT_COPY_FILES += \
 $(call soong_config_set_bool,qtidisplay,legacy_cwb_config,true)
 $(call soong_config_set,qtidisplay,pxlw_sm8650_vendor_namespace,vendor/oneplus/giulia)
 
+# The common product advertises face authentication without a device HAL.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/giulia-biometrics.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/giulia-biometrics.xml
+
 # Fingerprint
 $(call soong_config_set_bool,qtidisplay,oplus_udfps,true)
 
