@@ -139,9 +139,6 @@ odm/etc/camera/AiFace.json
 odm/etc/camera/CameraHWConfiguration.config
 odm/etc/camera/CameraOemConfiguration.config
 odm/etc/camera/M_FaceAttribute_RGB.model
-odm/etc/camera/Vega_Attribute_Face_RGB.model
-odm/etc/camera/Vega_Detect_FaceAnimal_Gray.model
-odm/etc/camera/Vega_Track_Animals_Gray.model
 odm/etc/camera/arcsat_fusion.config
 odm/etc/camera/arcsoft_eis_configure
 odm/etc/camera/camera_engmode.xml
